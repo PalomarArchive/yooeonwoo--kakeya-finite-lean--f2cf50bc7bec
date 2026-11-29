@@ -32,13 +32,16 @@ every direction.
 def IsKakeyaFinite {F : Type*} [Field F] [Fintype F] {n : ℕ} (S : Finset (Fin n → F)) : Prop :=
   ∀ v, v ≠ 0 → ∃ a, ∀ t : F, a + t • v ∈ S
 
+open Fintype in
 /--
-The sharp bound for the finite field Kakeya problem due to Bukh and Chao (2021):
-every Kakeya set `S ⊆ 𝔽_qⁿ` satisfies `|S| ≥ qⁿ / (2 - 1/q)^(n - 1)`.
+The finite field Kakeya conjecture asserts that any Kakeya set in `𝔽_qⁿ` has size at
+least `c_n · qⁿ` for some constant `c_n` depending only on `n`.
+This was first proved by Dvir [Dv08]. The best known bound to date, due to Bukh and Chao [BuCh21],
+establishes that any Kakeya set in `𝔽_qⁿ` has size at least `qⁿ / (2 - 1/q)^(n - 1)`.
 -/
-theorem kakeya_finite {F : Type*} [Field F] [Fintype F] {n : ℕ} (S : Finset (Fin n → F))
-    (hS : IsKakeyaFinite S) :
-    (S.card : ℚ) ≥ (Fintype.card F : ℚ) ^ n / (2 - 1 / (Fintype.card F : ℚ)) ^ (n - 1) := by
+theorem kakeya_finite {F : Type*} [Field F] [Fintype F] {n : ℕ} (hn : 0 < n)
+    (K : Finset (Fin n → F)) (hK : IsKakeyaFinite K) :
+    card F ^ n / (2 - 1 / card F : ℚ) ^ (n - 1) ≤ K.card := by
   sorry
 
 end Kakeya
