@@ -1,5 +1,6 @@
 /-
 Copyright 2025 The Formal Conjectures Authors.
+Modifications Copyright 2026 Eonwoo Yoo.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -15,27 +16,29 @@ limitations under the License.
 -/
 module
 
-public import KakeyaFinite.Defs
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Rat.Defs
 
 @[expose] public section
 
 namespace Kakeya
 
-open Fintype in
 /--
-The finite field Kakeya conjecture asserts that any Kakeya set in `𝔽_qⁿ` has size at
-least `c_n · qⁿ` for some constant `c_n` depending only on `n`.
-This was first proved by Dvir [Dv08]. The best known bound to date, due to Bukh and Chao [BuCh21],
-establishes that any Kakeya set in `𝔽_qⁿ` has size at least `qⁿ / (2 - 1/q)^(n - 1)`.
-The dimension is positive, as in `kakeya_set_conjecture`; for `n = 0` the empty set is a Kakeya
-set and the bound would read `1 ≤ 0`.
-
-[Dv08] Dvir, Z., _On the size of Kakeya sets in finite fields_. Journal of the American Mathematical Society 22 (2009), no. 4, 1093–1097.
-[BuCh21] Bukh, B. and Chao, T.-W., _Sharp density bounds on the finite field Kakeya problem_. Discrete Analysis 26 (2021), 9 pp.
+A finite field variant of the Kakeya problem considers subsets of `𝔽_qⁿ` that contain a line in
+every direction.
 -/
-theorem kakeya_finite {F : Type*} [Field F] [Fintype F] {n : ℕ} (hn : 0 < n)
-    (K : Finset (Fin n → F)) (hK : IsKakeyaFinite K) :
-    card F ^ n / (2 - 1 / card F : ℚ) ^ (n - 1) ≤ K.card := by
+def IsKakeyaFinite {F : Type*} [Field F] [Fintype F] {n : ℕ} (S : Finset (Fin n → F)) : Prop :=
+  ∀ v, v ≠ 0 → ∃ a, ∀ t : F, a + t • v ∈ S
+
+/--
+The sharp bound for the finite field Kakeya problem due to Bukh and Chao (2021):
+every Kakeya set `S ⊆ 𝔽_qⁿ` satisfies `|S| ≥ qⁿ / (2 - 1/q)^(n - 1)`.
+-/
+theorem kakeya_finite {F : Type*} [Field F] [Fintype F] {n : ℕ} (S : Finset (Fin n → F))
+    (hS : IsKakeyaFinite S) :
+    (S.card : ℚ) ≥ (Fintype.card F : ℚ) ^ n / (2 - 1 / (Fintype.card F : ℚ)) ^ (n - 1) := by
   sorry
 
 end Kakeya
