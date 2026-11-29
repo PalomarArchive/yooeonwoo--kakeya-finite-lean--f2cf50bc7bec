@@ -1,11 +1,13 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem": "Kakeya.kakeya_finite",
+  "theorem_names": [
+    "Kakeya.kakeya_finite"
+  ],
   "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
+    "Quot.sound",
+    "Classical.choice"
   ],
   "enable_nanoda": true
 }
